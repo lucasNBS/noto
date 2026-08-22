@@ -59,19 +59,7 @@ Rename `.env.example` file to `.env` or create your own `.env`using `.env.exampl
 <h3>Starting</h3>
 
 ```bash
-python -m venv venv
-docker-compose up -d
-
-# Run this on linux or mac
-source venv/bin/activate
-
-# Run this on windows
-\venv\Scripts\activate
-
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-
+docker compose up --build
 ```
 
 Project will be runnning on http://localhost:8000

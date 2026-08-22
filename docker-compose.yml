@@ -1,6 +1,16 @@
-version: "3"
-
 services:
+  django:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - media:/app/media
+    depends_on:
+      - postgresql
+
   postgresql:
     image: postgres:16-bullseye
     ports:
@@ -14,3 +24,4 @@ services:
 
 volumes:
   data:
+  media:

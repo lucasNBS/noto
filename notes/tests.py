@@ -168,7 +168,7 @@ class NotesValidationTestCase(TestCase):
         kwargs = {"id": folder.id}
         url = reverse("notes-list-folder", kwargs=kwargs)
         response = self.client.get(url)
-        self.assertEquals(response.status_code, 403)
+        self.assertEqual(response.status_code, 403)
 
     def test_editor_user_should_detail_note(self):
         Permission.objects.create(data=self.note, user=self.client_user, type=PermissionType.EDITOR)
@@ -198,7 +198,7 @@ class NotesValidationTestCase(TestCase):
         kwargs = {"id": self.note.id}
         url = reverse("notes-detail", kwargs=kwargs)
         response = self.client.get(url)
-        self.assertEquals(response.status_code, 403)
+        self.assertEqual(response.status_code, 403)
 
     def test_editor_user_should_create_note_in_folder(self):
         folder = Folders.objects.create(title="Folder 1")

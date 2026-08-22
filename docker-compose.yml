@@ -1,10 +1,30 @@
-version: "3"
-
 services:
+  django:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - static:/app/staticfiles_build/static
+      - media:/app/media
+    depends_on:
+      - postgresql
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+      - static:/var/www/static:ro
+      - media:/var/www/media:ro
+    depends_on:
+      - django
+
   postgresql:
     image: postgres:16-bullseye
-    ports:
-      - ${DB_PORT}:5432
+    restart: unless-stopped
     volumes:
       - data:/var/lib/postgresql/data
     environment:
@@ -14,3 +34,5 @@ services:
 
 volumes:
   data:
+  static:
+  media:

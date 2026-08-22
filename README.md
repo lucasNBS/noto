@@ -12,10 +12,6 @@
   <b>Organize and share your thoughts, projects, ideas and reminders effortlessly</b>
 </p>
 
-<div align="center">
-  <a href="https://django-note-taking-app.vercel.app/">Visit this project</a>
-</div>
-
 <h2 id="layout">🎨 Layout</h2>
 
 <div align="center">

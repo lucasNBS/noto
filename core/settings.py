@@ -29,7 +29,8 @@ SECRET_KEY = env("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost", "192.168.0.14", ".vercel.app", ".now.sh"]
+ALLOWED_HOSTS = ["127.0.0.1", "localhost", "192.168.0.14"]
+CSRF_TRUSTED_ORIGINS = ["http://localhost:8000"]
 
 AUTH_USER_MODEL = "accounts.User"
 

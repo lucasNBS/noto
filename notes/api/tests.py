@@ -160,7 +160,7 @@ class NotesValidationAPITestCase(APITestCase):
 
         response = views.NotesView.as_view({"get": "folder"})(request, pk=folder.id)
 
-        self.assertEquals(response.status_code, 403)
+        self.assertEqual(response.status_code, 403)
 
     def test_api_editor_user_should_detail_note(self):
         Permission.objects.create(data=self.note, user=self.user, type=PermissionType.EDITOR)
@@ -187,7 +187,7 @@ class NotesValidationAPITestCase(APITestCase):
         request.user = self.user
 
         response = views.NotesView.as_view({"get": "retrieve"})(request, pk=self.note.id)
-        self.assertEquals(response.status_code, 403)
+        self.assertEqual(response.status_code, 403)
 
     def test_api_editor_user_should_create_note_in_folder(self):
         folder = Folders.objects.create(title="Folder 1")

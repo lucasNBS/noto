@@ -1,4 +1,4 @@
-<h1 align="center" style="font-weight: bold;">Notes</h1>
+<h1 align="center" style="font-weight: bold;">Noto</h1>
 
 <p align="center">
  <a href="#layout">Layout</a> •
@@ -44,8 +44,8 @@
 <h3>Cloning</h3>
 
 ```bash
-git clone https://github.com/lucasNBS/django-note-taking-app.git
-cd django-note-taking-app
+git clone https://github.com/lucasNBS/noto.git
+cd noto
 ```
 
 <h3>Config .env variables</h2>
@@ -64,4 +64,4 @@ Project will be runnning on http://localhost:8000
 
 Found a bug or something that doesn't seem correct? Have ideas for new features? Think that some section of the code can be improved?
 
-Feel free to [create a new issue](https://github.com/lucasNBS/django-note-taking-app/issues/new)
+Feel free to [create a new issue](https://github.com/lucasNBS/noto/issues/new)

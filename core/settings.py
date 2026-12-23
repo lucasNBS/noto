@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "accounts",
     "permissions",
     "rest_framework",
+    "drf_spectacular",
 ]
 
 MIDDLEWARE = [
@@ -99,7 +100,31 @@ DATABASES = {
     }
 }
 
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Noto API",
+    "VERSION": "1.0.0",
+    "DESCRIPTION": (
+        "Run POST /accounts/api/login/ here to let your browser store the HTTP-only "
+        "cookies. Use GET /accounts/api/user/ to renew the access cookie after 15 minutes. "
+        "Django sessions also work on protected resources and require CSRF for writes."
+    ),
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "GrantType": ["READER", "EDITOR"],
+        "PermissionType": ["READER", "EDITOR", "CREATOR"],
+    },
+    "ENUM_GENERATE_CHOICE_DESCRIPTION": False,
+    "APPEND_COMPONENTS": {
+        "securitySchemes": {
+            name: {"type": "apiKey", "in": "cookie", "name": name}
+            for name in ("access_token", "refresh_token", "sessionid")
+        }
+    },
+}
+
 REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PERMISSION_CLASSES": (),
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.LimitOffsetPagination",
     "PAGE_SIZE": 20,

@@ -5,6 +5,7 @@ from rest_framework import exceptions, views
 from rest_framework.response import Response
 
 from ..models import User
+from . import docs
 from .serializers import UserSerializer
 
 FIFTEEN_MINUTES_IN_SECONDS = 15 * 60
@@ -18,6 +19,7 @@ def create_payload(user):
     }
 
 
+@docs.register
 class RegisterAPIView(views.APIView):
     def post(self, request):
         serializer = UserSerializer(data=request.data)
@@ -27,6 +29,7 @@ class RegisterAPIView(views.APIView):
             return Response(serializer.data)
 
 
+@docs.login
 class LoginAPIView(views.APIView):
     def post(self, request):
         email = request.data["email"]
@@ -58,6 +61,7 @@ class LoginAPIView(views.APIView):
         return response
 
 
+@docs.user
 class UserAPIView(views.APIView):
     def get(self, request):
         refresh_token = request.COOKIES.get("refresh_token")
@@ -89,6 +93,7 @@ class UserAPIView(views.APIView):
             raise exceptions.AuthenticationFailed("Non authenticated")
 
 
+@docs.logout
 class LogoutAPIView(views.APIView):
     def post(self, request):
         response = Response({"message": "Success"})

@@ -12,9 +12,11 @@ from permissions.choices import PermissionType
 from permissions.models import Permission
 
 from ..models import Like, Note
+from . import docs
 from .serializers import NoteSerializer
 
 
+@docs.notes
 class NotesView(viewsets.ModelViewSet):
     queryset = Note.objects.all()
     serializer_class = NoteSerializer
@@ -99,28 +101,21 @@ class NotesView(viewsets.ModelViewSet):
         serializer = self.serializer_class(queryset, many=True)
         return Response(serializer.data)
 
-    @action(detail=False, methods=["get"])
-    def folder(self, request, pk=None):
-        user = get_user(request)
-
-        folder_permission = Permission.objects.filter(
-            user=user, data__id=int(pk), data__type=DataType.FOLDER
-        )
-
-        if not folder_permission.exists():
+    @action(detail=False, methods=["get"], url_path=r"folder/(?P<folder_id>[0-9]+)")
+    def folder(self, request, folder_id):
+        if not Permission.objects.filter(
+            user=get_user(request), data_id=folder_id, data__type=DataType.FOLDER
+        ).exists():
             raise PermissionDenied("You do not have access to this folder")
 
-        notes_user_has_access = self._get_notes_user_has_access(request)
-        folder_notes = notes_user_has_access.filter(folder__id=int(pk))
-        queryset = self._apply_filters(folder_notes)
-
+        notes = self._get_notes_user_has_access(request).filter(
+            folder_id=folder_id, is_deleted=False
+        )
+        queryset = self._apply_filters(notes).distinct().order_by("-created_at", "-id")
         page = self.paginate_queryset(queryset)
         if page is not None:
-            serializer = self.serializer_class(page, many=True)
-            return self.get_paginated_response(serializer.data)
-
-        serializer = self.serializer_class(queryset, many=True)
-        return Response(serializer.data)
+            return self.get_paginated_response(self.get_serializer(page, many=True).data)
+        return Response(self.get_serializer(queryset, many=True).data)
 
     @action(detail=False, methods=["get"])
     def shared(self, request, pk=None):

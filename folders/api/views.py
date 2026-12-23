@@ -10,9 +10,11 @@ from permissions.choices import PermissionType
 from permissions.models import Permission
 
 from ..models import Folders
+from . import docs
 from .serializers import FoldersSerializer
 
 
+@docs.folders
 class FoldersView(viewsets.ModelViewSet):
     queryset = Folders.objects.all()
     serializer_class = FoldersSerializer

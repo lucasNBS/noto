@@ -6,9 +6,11 @@ from accounts.api.utils import get_user
 
 from ..models import Tag
 from .permissions import IsCreator
+from . import docs
 from .serializers import TagSerializer
 
 
+@docs.tag
 class TagView(viewsets.ModelViewSet):
     queryset = Tag.objects.all()
     serializer_class = TagSerializer

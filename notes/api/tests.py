@@ -128,12 +128,10 @@ class NotesValidationAPITestCase(APITestCase):
         Permission.objects.create(data=folder, user=self.user, type=PermissionType.EDITOR)
         Permission.objects.create(data=self.note, user=self.user, type=PermissionType.EDITOR)
 
-        request = APIRequestFactory().get("/")
-        request.user = self.user
-
-        response = views.NotesView.as_view({"get": "folder"})(request, pk=folder.id)
-        response.render()
-        self.assertIn("Note 1", str(response.content))
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(f"/notes/api/folder/{folder.id}/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([note["id"] for note in response.data["results"]], [self.note.id])
 
     def test_api_reader_user_should_list_note_in_folder(self):
         folder = Folders.objects.create(title="Folder 1")
@@ -143,22 +141,18 @@ class NotesValidationAPITestCase(APITestCase):
         Permission.objects.create(data=folder, user=self.user, type=PermissionType.READER)
         Permission.objects.create(data=self.note, user=self.user, type=PermissionType.READER)
 
-        request = APIRequestFactory().get("/")
-        request.user = self.user
-
-        response = views.NotesView.as_view({"get": "folder"})(request, pk=folder.id)
-        response.render()
-        self.assertIn("Note 1", str(response.content))
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(f"/notes/api/folder/{folder.id}/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([note["id"] for note in response.data["results"]], [self.note.id])
 
     def test_api_user_without_permission_should_not_list_note_in_folder(self):
         folder = Folders.objects.create(title="Folder 1")
         self.note.folder = folder
         self.note.save()
 
-        request = APIRequestFactory().get("/")
-        request.user = self.user
-
-        response = views.NotesView.as_view({"get": "folder"})(request, pk=folder.id)
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(f"/notes/api/folder/{folder.id}/")
 
         self.assertEqual(response.status_code, 403)
 

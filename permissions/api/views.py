@@ -11,6 +11,7 @@ from notes.models import Note
 from .. import utils
 from ..choices import PermissionType
 from ..models import Permission
+from . import docs
 from .serializers import PermissionSerializer
 
 
@@ -40,6 +41,7 @@ class ListDataPermissionsView(mixins.RetrieveModelMixin, generics.GenericAPIView
         return self.retrieve(request, pk)
 
 
+@docs.note_permissions
 class NotePermissionsView(ListDataPermissionsView, mixins.CreateModelMixin):
     queryset = Note.objects.all()
 
@@ -61,6 +63,7 @@ class NotePermissionsView(ListDataPermissionsView, mixins.CreateModelMixin):
         return self.create(request, pk)
 
 
+@docs.folder_permissions
 class FolderPermissionsView(ListDataPermissionsView, mixins.CreateModelMixin):
     queryset = Folders.objects.all()
 
@@ -102,6 +105,7 @@ class DetailDataPermissionView(mixins.RetrieveModelMixin, generics.GenericAPIVie
         return self.retrieve(request, pk)
 
 
+@docs.detail_note_permission
 class DetailNotePermissionView(
     DetailDataPermissionView, mixins.UpdateModelMixin, mixins.DestroyModelMixin
 ):
@@ -131,6 +135,7 @@ class DetailNotePermissionView(
         return self.destroy(request, pk)
 
 
+@docs.detail_folder_permission
 class DetailFolderPermissionView(
     DetailDataPermissionView, mixins.UpdateModelMixin, mixins.DestroyModelMixin
 ):
@@ -161,6 +166,7 @@ class DetailFolderPermissionView(
         return self.destroy(request, pk)
 
 
+@docs.list_user_permissions
 class ListUserPermissionsView(mixins.ListModelMixin, generics.GenericAPIView):
     queryset = Permission.objects.all()
     serializer_class = PermissionSerializer
